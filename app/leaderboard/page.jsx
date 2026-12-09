@@ -204,10 +204,28 @@ export default function CALeaderboardPage() {
           </table>
         </div>
 
-        <p className="mt-6 text-center text-xs text-[#7F9C8D]">
-          Discrepancies in referral counts? Reach out to Delegate Affairs with
-          your LB Code.
-        </p>
+        <div className="mt-6 space-y-1.5 text-center text-xs text-[#7F9C8D]">
+          <p>
+            Discrepancies in referral counts? Reach out to Delegate Affairs with
+            your LB Code.
+          </p>
+          <p className="text-[#9AB3A5]">
+            <a
+              href="tel:+919497107085"
+              className="whitespace-nowrap font-semibold text-[#E6B85C] hover:underline"
+            >
+              +91 94971 07085
+            </a>{" "}
+            (Lakshmi Bijumohan) &middot;{" "}
+            <a
+              href="tel:+918089010825"
+              className="whitespace-nowrap font-semibold text-[#E6B85C] hover:underline"
+            >
+              +91 80890 10825
+            </a>{" "}
+            (Ishita Sudhir)
+          </p>
+        </div>
       </div>
     </main>
   );
