@@ -3,7 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Lamp from "@/components/Lamp";
 import {ABOUT} from "@/lib/about";
-
+import { Download } from "lucide-react";
 export default function AboutCusatMun(){
  return (
   <section id="about-mun" className="bg-paper-dark/40">
@@ -17,7 +17,17 @@ export default function AboutCusatMun(){
      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
       {ABOUT.mun.facts.map(([k,v])=><div key={k}><dt className="label-mono">{k}</dt><dd className="font-semibold text-ink">{v}</dd></div>)}
      </dl>
-     <Link href="/committees" className="btn-ink mt-7">Meet the committees</Link>
+     <div className="mt-7 flex flex-wrap items-center gap-3">
+        <Link href="/committees" className="btn-ink">Meet the committees</Link>
+        <a
+          href="/images/brochure.pdf"
+          download="CUSAT-MUN-2027-Official-Brochure.pdf"
+          className="btn-ink inline-flex items-center gap-2 !bg-transparent !text-ink ring-2 ring-inset ring-ink hover:!bg-ink hover:!text-paper"
+        >
+          <Download size={16} />
+          <span>Official Brochure</span>
+        </a>
+      </div>
     </Reveal>
     <Reveal delay={200} className="mx-auto w-full max-w-xs sm:max-w-sm">
      <div className="rotate-2 border-4 border-gold bg-paper p-2.5 shadow-2xl">

@@ -7,16 +7,16 @@ import {SITE} from "@/lib/siteInfo";
 import MunLogo from "@/components/MunLogo";
 import Lamp from "@/components/Lamp";
 
-const links=[["Home","/"],["Portfolio Matrix","/portfolio-matrix"],["Registration","/registration"],["Itinerary","/itinerary"],["Executive Board","/executive-board"],["Secretariat","/secretariat"],["Gallery", "/gallery"],["Contact","/contact"]];
+const links=[["Home","/"],["Portfolio Matrix","/portfolio-matrix"],["Registration","/registration"],["CA Leaderboard","/leaderboard"],["Itinerary","/itinerary"],["Executive Board","/executive-board"],["Secretariat","/secretariat"],["Gallery","/gallery"],["Contact","/contact"]];
 
 export function Navbar(){
  const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false);
  const [showComingSoon, setShowComingSoon] = useState(false);
  useEffect(()=>{const f=()=>setScrolled(scrollY>10);f();addEventListener("scroll",f);return()=>removeEventListener("scroll",f)},[]);
- const a="label-mono relative px-2.5 py-2 text-paper/85 transition hover:text-gold-light after:absolute after:bottom-1 after:left-2.5 after:right-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold-light after:transition-transform hover:after:scale-x-100";
+ const a="label-mono relative px-2 py-2 text-paper/85 transition hover:text-gold-light after:absolute after:bottom-1 after:left-2 after:right-2 after:h-px after:origin-left after:scale-x-0 after:bg-gold-light after:transition-transform hover:after:scale-x-100";
  return(<header className={`sticky top-0 z-50 bg-ink transition-shadow ${scrolled?"shadow-xl":""}`}>
-  <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
-   <Link href="/" className="flex items-center gap-2.5">
+  <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+   <Link href="/" className="flex shrink-0 items-center gap-2.5">
     <div className="flex shrink-0 items-center gap-3">
   <img 
     src="/images/cusat_logo_gold.png" 
@@ -29,9 +29,9 @@ export function Navbar(){
     className="h-11 w-auto object-contain" 
   />
 </div>
-    <span className="font-serif text-lg font-bold leading-none text-paper">CUSAT MUN<span className="label-mono mt-0.5 block font-normal text-gold-light">Kochi · 2027</span></span>
+    <span className="whitespace-nowrap font-serif text-lg font-bold leading-none text-paper">CUSAT MUN<span className="label-mono mt-0.5 block font-normal text-gold-light">Kochi · 2027</span></span>
    </Link>
-   <div className="hidden items-center lg:flex">
+   <div className="hidden items-center xl:flex">
     <Link href="/" className={a}>Home</Link>
     <div className="group relative">
      <Link href="/committees" className={a+" inline-flex items-center gap-1"}>Committees<ChevronDown size={13}/></Link>
@@ -51,9 +51,9 @@ export function Navbar(){
     </div>
     {links.slice(1).map(([l,h])=><Link key={h} href={h} className={a}>{l}</Link>)}
    </div>
-   <button aria-label="Menu" className="rounded-sm border-2 border-paper/25 p-2 text-paper lg:hidden" onClick={()=>setOpen(!open)}>{open?<X size={20}/>:<Menu size={20}/>}</button>
+   <button aria-label="Menu" className="rounded-sm border-2 border-paper/25 p-2 text-paper xl:hidden" onClick={()=>setOpen(!open)}>{open?<X size={20}/>:<Menu size={20}/>}</button>
   </nav>
-  {open&&<div className="space-y-1 border-t-2 border-paper/15 bg-ink px-4 pb-4 pt-2 lg:hidden">
+  {open&&<div className="space-y-1 border-t-2 border-paper/15 bg-ink px-4 pb-4 pt-2 xl:hidden">
    {[["Home","/"],["Committees","/committees"],...links.slice(1)].map(([l,h])=><Link key={h} href={h} onClick={()=>setOpen(false)} className="label-mono block border-b border-paper/10 py-3 text-paper/85">{l}</Link>)}
   </div>}
   <div className="kasavu-band"/>
