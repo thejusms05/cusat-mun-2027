@@ -21,7 +21,7 @@ export default function Contact(){
 <a href="tel:+919400272535" className="folder relative -rotate-1">
   <Stamp text="Air Mail" sub="" rotate={8} size={54} tone="ink" className="absolute right-4 top-4"/>
   <Phone className="text-stamp"/><h3 className="mt-3 text-xl font-bold">Deputy Secretary-General</h3>
-  <p className="mt-1 text-sm font-medium text-ink/80">Gautham S Nair</p>
+  <p className="mt-1 text-sm font-medium text-ink/80">Goutham S Nair</p>
   <p className="font-mono mt-3 text-lg italic">+91 94002 72535</p>
 </a>
 <a href="tel:+917994062209" className="folder relative -rotate-1">
