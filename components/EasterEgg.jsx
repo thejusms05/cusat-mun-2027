@@ -16,18 +16,11 @@ export default function EasterEgg() {
       if (buf.endsWith("thejus")) {
         setActiveEgg("thejus");
         setTimeout(() => setActiveEgg(null), 3200);
-      } else if (buf.endsWith("tamanna")) {
-        setActiveEgg("tamanna");
-        setTimeout(() => setActiveEgg(null), 3200);
       } else if (buf.endsWith("secgen")) {
-        setActiveEgg("secgen");
-        setTimeout(() => setActiveEgg(null), 4000); // Gives them a little longer to read the meme
-      } else if (buf.endsWith("sonu")) {
-        setActiveEgg("sonu");
-        setTimeout(() => setActiveEgg(null), 3200);
-      }
-    };
-    
+      setActiveEgg("secgen");
+      setTimeout(() => setActiveEgg(null), 4800); // Gives them a little longer to read the meme
+    }
+  };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -47,18 +40,6 @@ export default function EasterEgg() {
         <Stamp text="Approved by the Architect" sub="Thejus" rotate={-14} size={128} tone="stamp" className="anim-stamp" />
       )}
       
-      {activeEgg === "tamanna" && (
-        <div className="anim-stamp flex rotate-6 flex-col items-center justify-center rounded-sm border-2 border-gold bg-paper p-3 shadow-xl">
-          <Image
-  src="/images/tamanna.jpg"
-  alt="Tamanna"
-  width={128}
-  height={128}
-  className="h-32 w-32 object-cover drop-shadow-md"
-/>
-          <p className="mt-3 font-serif text-xl font-bold text-ink">Hello Hayati!</p>
-        </div>
-      )}
 
       {activeEgg === "secgen" && (
         <div className="flex flex-col items-center justify-center rounded-sm border-4 border-gold bg-paper p-3 shadow-2xl transition-all duration-300">
@@ -71,22 +52,7 @@ export default function EasterEgg() {
 />
         </div>
       )}
-      {activeEgg === "sonu" && (
-        <div className="flex flex-col items-center justify-center animate-fade-in">
-          <Image 
-            src="/images/sonu.jpeg" 
-            alt="Sonu" 
-            width={400} 
-            height={400} 
-            className="rounded-lg border-4 border-gold-light object-cover drop-shadow-2xl" 
-          />
-          <div className="mt-6 rounded-sm border-2 border-gold-light bg-ink px-6 py-3">
-            <p className="font-mono text-3xl font-bold tracking-widest text-gold-light">
-              hello chonky boi!
-            </p>
-          </div>
-        </div>
-      )}
+      
     </div>
   );
 }
