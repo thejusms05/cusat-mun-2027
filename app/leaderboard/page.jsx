@@ -7,24 +7,46 @@ export default function CALeaderboardPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const rankedData = useMemo(() => {
-    return [...CA_LEADERBOARD_DATA]
-      .sort((a, b) => b.delegates - a.delegates)
-      .map((entry, index) => ({
+    const sorted = [...CA_LEADERBOARD_DATA].sort(
+      (a, b) => b.delegates - a.delegates
+    );
+
+    let currentRank = 0;
+    let lastDelegates = null;
+
+    return sorted.map((entry) => {
+      if (entry.delegates !== lastDelegates) {
+        currentRank += 1;
+        lastDelegates = entry.delegates;
+      }
+      return {
         ...entry,
-        rank: index + 1,
-      }));
+        rank: currentRank,
+      };
+    });
   }, []);
 
-  const topThree = rankedData.slice(0, 3);
+  const podiumOrder = useMemo(() => {
+    return [1, 2, 3]
+      .map((rank) => {
+        const entries = rankedData.filter((entry) => entry.rank === rank);
+        if (entries.length === 0) return null;
+        return {
+          rank,
+          delegates: entries[0].delegates,
+          codes: entries.map((entry) => entry.code),
+        };
+      })
+      .filter(Boolean);
+  }, [rankedData]);
 
   const filteredRows = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = searchQuery.replace(/\s+/g, "").toLowerCase();
     if (!q) return rankedData;
-    return rankedData.filter((item) => item.code.toLowerCase().includes(q));
+    return rankedData.filter((item) =>
+      item.code.replace(/\s+/g, "").toLowerCase().includes(q)
+    );
   }, [rankedData, searchQuery]);
-
-  // Desktop podium order: 2nd (left), 1st (center), 3rd (right)
-  const podiumOrder = topThree;
 
   return (
     <main className="min-h-screen bg-[#072015] text-[#F4ECD8] px-4 pt-28 pb-20 md:pt-32">
@@ -46,7 +68,7 @@ export default function CALeaderboardPage() {
           </div>
 
           {/* As-of Date Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A24D]/40 bg-[#0D2E1F] px-4 py-1.5 text-xs md:text-sm text-[#E6D5B0]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A24D]/40 bg-[#0D2F1F] px-4 py-1.5 text-xs md:text-sm text-[#F0D58B]">
             <span className="h-2 w-2 rounded-full bg-[#E6B85C]" />
             <span>
               Standings as of{" "}
@@ -83,30 +105,35 @@ export default function CALeaderboardPage() {
                 ? "text-[#E6B85C]"
                 : isSecond
                 ? "text-[#D9E0DC]"
-                : "text-[#D89B65]";
-                
-	      const orderClass = isFirst
-        ? "md:order-2"
-        : isSecond
-        ? "md:order-1"
-        : "md:order-3";
+                : "text-[#D89865]";
 
-      return (
-        <div
-          key={entry.code}
-          className={`rounded-xl border p-6 text-center transition-colors ${accentBorder} ${orderClass} ${
-            isFirst
-              ? "md:py-9 md:-translate-y-2 shadow-lg shadow-black/30"
-              : ""
-          }`}
-        >
+              const orderClass = isFirst
+                ? "md:order-2"
+                : isSecond
+                ? "md:order-1"
+                : "md:order-3";
+
+              return (
+                <div
+                  key={entry.rank}
+                  className={`rounded-xl border p-6 text-center transition-colors ${accentBorder} ${orderClass} ${
+                    isFirst
+                      ? "md:py-9 md:-translate-y-2 shadow-lg shadow-black/30"
+                      : ""
+                  }`}
+                >
                   <div
                     className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2 ${accentText}`}
                   >
                     {badgeLabel}
+                    {entry.codes.length > 1 ? " (Tie)" : ""}
                   </div>
-                  <div className="font-serif text-3xl font-bold tracking-wider text-[#FBF5E6]">
-                    {entry.code}
+                  <div
+                    className={`font-serif font-bold tracking-wider text-[#FBF5E6] ${
+                      entry.codes.length > 1 ? "text-2xl" : "text-3xl"
+                    }`}
+                  >
+                    {entry.codes.join(" · ")}
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#C9A24D]/20">
                     <span className={`text-3xl font-bold ${accentText}`}>
@@ -114,6 +141,7 @@ export default function CALeaderboardPage() {
                     </span>
                     <span className="block text-[11px] uppercase tracking-[0.18em] text-[#9AB3A5] mt-0.5">
                       {entry.delegates === 1 ? "Delegate" : "Delegates"}
+                      {entry.codes.length > 1 ? " each" : ""}
                     </span>
                   </div>
                 </div>
@@ -121,7 +149,6 @@ export default function CALeaderboardPage() {
             })}
           </section>
         )}
-
         {/* Search Bar */}
         <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <h2 className="font-serif text-xl text-[#E6B85C] tracking-wide">

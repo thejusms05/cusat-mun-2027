@@ -61,10 +61,47 @@ const closeModal = () => {
      </div>
      <h3 className="label-mono mt-6 text-stamp">Agenda</h3><p className="mt-1 text-sm leading-relaxed">{sel.agenda}</p>
      <h3 className="label-mono mt-6 text-stamp">Executive Board</h3>
-     <div className="mt-3 grid grid-cols-3 gap-4">{sel.board.map(n=><div key={n} className="text-center"><div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-gold bg-paper-dark text-ink/40"><User size={26}/></div><p className="mt-2 text-sm italic">{n}</p></div>)}</div>
-     <div className="mt-8 grid gap-3 sm:grid-cols-2">
-      <a href="#" className="btn-gold"><Download size={18}/>Background Guide</a>
-      <a href="#" className="btn-ink"><Download size={18}/>Country Matrix</a></div>
+     
+      <div className="mt-3 flex flex-wrap justify-center gap-4">
+        {sel.board.map((member, i) => {
+          const name = typeof member === "string" ? member : member.name;
+          const photo = typeof member === "string" ? null : member.photo;
+          const role = (typeof member === "object" && member.role) || "";
+
+          return (
+            <div
+              key={i}
+              className="w-[calc(33.333%_-_0.75rem)] min-w-[90px] text-center"
+            >
+              {photo ? (
+                <div className="mx-auto h-16 w-16 overflow-hidden rounded-full border-2 border-gold bg-paper-dark">
+                  <img
+                    src={photo}
+                    alt={name}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-gold bg-paper-dark text-ink/40">
+                  <User size={26} />
+                </div>
+              )}
+              {role && (
+                <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-stamp">
+                  {role}
+                </p>
+              )}
+              <p className={role ? "mt-0.5 text-sm italic" : "mt-2 text-sm italic"}>
+                {name}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+     
+<div className="mt-8 grid gap-3">
+  <a href="#" className="btn-gold"><Download size={18}/>Background Guide</a>
+</div>
     </div>
    </div></div>}
 {showComingSoon && (

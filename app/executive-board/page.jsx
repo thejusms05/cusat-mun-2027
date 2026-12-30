@@ -25,14 +25,34 @@ export default function ExecutiveBoard(){
        </div>
        <Link href={`/committees?c=${c.id}`} className="btn-ghost py-2 text-sm">View committee</Link>
       </div>
-      <div className="mt-6 grid gap-6 sm:grid-cols-3">
-       {c.board.map((name,i)=>(
-        <div key={i} className="text-center">
-         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-gold bg-paper-dark text-ink/40"><User size={30}/></div>
-         <p className="label-mono mt-3 text-stamp">{ROLES[i]||"Board Member"}</p>
-         <p className="mt-1 font-serif text-lg font-bold">{isPlaceholder(name)?"To be announced":name}</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-6">
+       {c.board.map((member, i) => {
+  const name = typeof member === "string" ? member : member.name;
+  const photo = typeof member === "string" ? null : member.photo;
+  const role = (typeof member === "object" && member.role) || ROLES[i] || "Board Member";
+
+  return (
+    <div key={i} className="w-full text-center sm:w-[calc(33.333%_-_1rem)]">
+      {photo ? (
+        <div className="mx-auto h-28 w-28 overflow-hidden rounded-full border-2 border-gold bg-paper-dark">
+          <img
+            src={photo}
+            alt={name}
+            className="h-full w-full object-cover object-top"
+          />
         </div>
-       ))}
+      ) : (
+        <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-2 border-dashed border-gold bg-paper-dark text-ink/40">
+          <User size={30} />
+        </div>
+      )}
+      <p className="label-mono mt-3 text-stamp">{role}</p>
+      <p className="mt-1 font-serif text-lg font-bold">
+        {isPlaceholder(name) ? "To be announced" : name}
+      </p>
+    </div>
+  );
+})}
       </div>
      </div>
     </Reveal>
